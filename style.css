@@ -1,0 +1,166 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: background 0.3s;
+}
+
+/* ===== THEMES ===== */
+.dark {
+  background: #0f1224;
+  color: white;
+}
+
+.light {
+  background: #f5f5f5;
+  color: #111;
+}
+
+/* ===== APP CONTAINER ===== */
+.app {
+  text-align: center;
+}
+
+/* ===== CLOCK ===== */
+.clock {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: 25px auto;
+}
+
+svg {
+  transform: rotate(-90deg);
+}
+
+circle {
+  fill: none;
+  stroke-width: 12;
+}
+
+circle.bg {
+  stroke: rgba(255, 255, 255, 0.12);
+}
+
+circle.progress {
+  stroke: #4facfe;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.05s linear;
+}
+
+/* ===== TIME DISPLAY ===== */
+#display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* ===== BUTTON BASE STYLE ===== */
+.controls button,
+.theme {
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+
+  transition: all 0.25s ease;
+}
+
+/* ===== HOVER ===== */
+.controls button:hover,
+.theme:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 18px rgba(79, 172, 254, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* ===== ACTIVE ===== */
+.controls button:active,
+.theme:active {
+  transform: scale(0.96);
+}
+
+/* ===== DISABLED ===== */
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ===== ACTION COLORS ===== */
+#startBtn {
+  background: linear-gradient(135deg, #7bed9f, #2ed573);
+  color: #000;
+}
+
+#pauseBtn {
+  background: linear-gradient(135deg, #fbc531, #f39c12);
+  color: #000;
+}
+
+#resetBtn {
+  background: linear-gradient(135deg, #ff6b6b, #ff4757);
+  color: white;
+}
+
+#lapBtn {
+  background: linear-gradient(135deg,  #4facfe, #00f2fe);
+  color: #000;
+}
+
+/* ===== THEME BUTTON ===== */
+.theme {
+  margin-top: 16px;
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  color: white;
+}
+
+/* ===== LAPS ===== */
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 15px;
+}
+
+li {
+  margin: 6px 0;
+  opacity: 0.8;
+}
+
+li.latest {
+  color: #4facfe;
+  font-weight: bold;
+  opacity: 1;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Stopwatch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark">
+
+<div class="app">
+  <h1>Stopwatch</h1>
+
+  <div class="clock">
+    <svg width="260" height="260">
+      <circle class="bg" cx="130" cy="130" r="115" />
+      <circle class="progress" cx="130" cy="130" r="115" />
+    </svg>
+    <div id="display">00:00:00:000</div>
+  </div>
+
+  <div class="controls">
+    <button id="startBtn">Start</button>
+    <button id="pauseBtn">Pause</button>
+    <button id="resetBtn">Reset</button>
+    <button id="lapBtn">Lap</button>
+  </div>
+
+  <button id="themeBtn" class="theme">Toggle Theme</button>
+
+  <ul id="laps"></ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
